@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Taller IaC - Vagrant + Apache</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    main { max-width: 720px; padding: 2.5rem; background: #1e293b; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    h1 { color: #38bdf8; margin-top: 0; }
+    code, pre { background: #0b1220; color: #a5f3fc; padding: .15rem .4rem; border-radius: 4px; }
+    pre { padding: 1rem; overflow-x: auto; }
+    .tag { display: inline-block; background: #22c55e; color: #052e16; padding: .25rem .65rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .footer { margin-top: 1.5rem; color: #94a3b8; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag">Desplegado con IaC</span>
+    <h1>Hola Mundo! Servidor web desplegado con IaC en Windows 10</h1>
+    <p>Este sitio es la entrega del <strong>Taller de Infraestructura como C&oacute;digo</strong>.</p>
+    <p>El servidor fue provisionado autom&aacute;ticamente con:</p>
+    <ul>
+      <li><code>Vagrant 2.4.9</code> con box <code>ubuntu/bionic64</code></li>
+      <li><code>Apache 2.4</code> instalado v&iacute;a provisioner <code>shell</code></li>
+      <li>Forward de puerto <code>80 (guest) &rarr; 8080 (host)</code></li>
+      <li>Definido en <code>Vagrantfile</code> y publicado en este repositorio</li>
+    </ul>
+    <pre><code>vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/bionic64"
+  config.vm.network "forwarded_port", guest: 80, host: 8080
+  config.vm.provision "shell", inline: &lt;&lt;-SHELL
+    sudo apt-get update -y
+    sudo apt-get install -y apache2
+    echo "&lt;h1&gt;Hola Mundo!&lt;/h1&gt;" | sudo tee /var/www/html/index.html
+  SHELL
+end</code></pre>
+    <p class="footer">Repo: <a style="color:#38bdf8" href="https://github.com/Luceritoo1/taller-iac">github.com/Luceritoo1/taller-iac</a></p>
+  </main>
+</body>
+</html>
